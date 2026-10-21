@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+	--diary-paper: #f3f1e9;
+	--diary-ink: #183c32;
+}
+
+body {
+	background: var(--diary-paper);
+	color: #292d27;
+}
+
+.diary-shell {
+	background-color: var(--diary-paper);
+	background-image: repeating-linear-gradient(135deg, rgba(24, 60, 50, 0.025) 0, rgba(24, 60, 50, 0.025) 1px, transparent 1px, transparent 12px);
+}
+
+.diary-heading {
+	font-family: Georgia, 'Times New Roman', serif;
+}
+
+.diary-mark {
+	display: grid;
+	width: 2.75rem;
+	height: 2.75rem;
+	place-items: center;
+	border-radius: 0.375rem;
+	background: var(--diary-ink);
+	color: #fffdf6;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1.5rem;
+}
+
+.diary-panel {
+	border: 1px solid rgba(24, 60, 50, 0.1);
+	border-radius: 0.5rem;
+	background: rgba(255, 255, 255, 0.86);
+	box-shadow: 0 12px 34px rgba(37, 49, 39, 0.06);
+}
+
+.diary-writing {
+	background-color: #fffefb;
+	background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(24, 60, 50, 0.08) 28px);
+	background-attachment: local;
+}

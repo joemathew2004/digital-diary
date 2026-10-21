@@ -60,64 +60,94 @@ export default function DiaryForm() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-indigo-800">My Digital Diary</h1>
+    <main className="diary-shell min-h-screen px-4 py-6 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-6xl">
+      <header className="mb-8 flex items-center justify-between border-b border-emerald-950/10 pb-5">
+        <div className="flex items-center gap-3">
+          <div className="diary-mark" aria-hidden="true">D</div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">A space of your own</p>
+            <h1 className="diary-heading text-2xl font-semibold text-emerald-950 sm:text-3xl">Digital Diary</h1>
+          </div>
+        </div>
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
-            className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition duration-200"
+            className="rounded-md border border-emerald-900/20 px-4 py-2 text-sm font-medium text-emerald-950 transition hover:bg-emerald-950 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
-            Logout
+            Log out
           </button>
-        </div>
       </header>
-      <div className="p-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
-              <h2 className="text-2xl font-semibold mb-4 text-gray-700">Write Your Entry</h2>
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-600 mb-2">Select Date</label>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="mb-1 text-sm text-emerald-900/65">Make a little room for today.</p>
+            <h2 className="diary-heading text-3xl font-semibold text-emerald-950 sm:text-4xl">Your pages</h2>
+          </div>
+          <p className="text-sm font-medium text-emerald-900/70">{selectedDate.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+        </div>
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <section className="diary-panel p-5 sm:p-7" aria-labelledby="entry-heading">
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">Daily entry</p>
+                  <h3 id="entry-heading" className="diary-heading text-2xl font-semibold text-emerald-950">Write it down</h3>
+                </div>
+                <span className="hidden rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-950 sm:inline-flex">Just for you</span>
+              </div>
+              <div className="mb-5">
+                <label className="mb-2 block text-sm font-medium text-emerald-950" htmlFor="entry-date">Entry date</label>
                 <DatePicker
+                  id="entry-date"
                   selected={selectedDate}
                   onChange={(date) => setSelectedDate(date || new Date())}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full rounded-md border border-emerald-950/15 bg-white px-4 py-3 text-emerald-950 shadow-sm outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
                 />
               </div>
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="w-full h-64 p-4 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                placeholder="Pour your thoughts here..."
+                aria-label="Diary entry"
+                className="diary-writing w-full resize-y rounded-md border border-emerald-950/10 px-5 py-4 text-base leading-7 text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-emerald-700/60 focus:ring-2 focus:ring-emerald-700/15 sm:min-h-[390px]"
+                placeholder="What would you like to remember about today?"
               />
               <button
                 onClick={handleSave}
-                className="mt-4 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition duration-200 shadow-md"
+                className="mt-5 inline-flex items-center gap-2 rounded-md bg-emerald-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               >
-                Save Entry
+                <span aria-hidden="true">↳</span> Save entry
               </button>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h2 className="text-2xl font-semibold mb-4 text-gray-700">Recent Entries</h2>
-              <div className="space-y-3">
+            </section>
+            <aside className="diary-panel p-5 sm:p-6" aria-labelledby="recent-heading">
+              <div className="mb-5 flex items-end justify-between gap-2">
+                <div>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">Your story so far</p>
+                  <h3 id="recent-heading" className="diary-heading text-2xl font-semibold text-emerald-950">Recent entries</h3>
+                </div>
+                <span className="text-xs text-stone-500">Last 10</span>
+              </div>
+              <div className="space-y-2">
                 {recentEntries.map((entry) => (
-                  <div
+                  <button
                     key={entry._id}
-                    className="p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition duration-200"
+                    type="button"
+                    className="group relative block w-full rounded-md border border-transparent px-3 py-3 text-left transition hover:border-emerald-900/10 hover:bg-emerald-50/70 focus-visible:border-emerald-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
                     onClick={() => {
                       setSelectedDate(new Date(entry.date))
                     }}
+                    aria-label={`${new Date(entry.date).toLocaleDateString()}: ${entry.content}`}
                   >
-                    <p className="font-medium text-gray-800">{new Date(entry.date).toLocaleDateString()}</p>
-                    <p className="text-sm text-gray-600 truncate">{entry.content.substring(0, 50)}...</p>
-                  </div>
+                    <span className="block text-sm font-semibold text-emerald-950">{new Date(entry.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+                    <span className="mt-1 block truncate text-sm text-stone-600">{entry.content.substring(0, 50)}...</span>
+                    <span role="tooltip" className="pointer-events-none invisible absolute bottom-[calc(100%+8px)] right-0 z-20 max-h-56 w-[min(20rem,calc(100vw-3rem))] overflow-y-auto whitespace-pre-wrap rounded-md border border-emerald-950/10 bg-white p-4 text-left text-sm font-normal leading-6 text-stone-800 opacity-0 shadow-xl transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
+                      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-emerald-800">{new Date(entry.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                      {entry.content}
+                    </span>
+                  </button>
                 ))}
+                {recentEntries.length === 0 && <p className="rounded-md bg-stone-50 px-4 py-5 text-sm leading-6 text-stone-600">Your entries will appear here as you write them.</p>}
               </div>
-            </div>
+            </aside>
           </div>
-        </div>
       </div>
-    </div>
+    </main>
   )
 }
